@@ -1,0 +1,7 @@
+USE workonnect;
+
+ALTER TABLE servicos
+    ADD COLUMN IF NOT EXISTS prazo_dias SMALLINT UNSIGNED NOT NULL DEFAULT 7 AFTER preco,
+    ADD COLUMN IF NOT EXISTS habilidades VARCHAR(500) NULL AFTER prazo_dias,
+    ADD COLUMN IF NOT EXISTS imagem VARCHAR(255) NULL AFTER habilidades,
+    ADD COLUMN IF NOT EXISTS status ENUM('ativo', 'pausado') NOT NULL DEFAULT 'ativo' AFTER imagem;

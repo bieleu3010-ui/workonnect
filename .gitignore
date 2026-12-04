@@ -1,0 +1,12 @@
+.env
+.env.*
+/conexao-*.php
+/includes/conexao-*.php
+/includes/conexao.local.php
+/assets/uploads/perfis/*
+!/assets/uploads/perfis/.htaccess
+/assets/uploads/servicos/*
+!/assets/uploads/servicos/.htaccess
+/.codex-*
+*.zip
+*.log

@@ -1,0 +1,6 @@
+<?php
+declare(strict_types=1);session_start();require_once __DIR__.'/includes/conexao.php';require_once __DIR__.'/includes/autenticacao.php';$usuario=usuarioAutenticado($pdo);exigirAdministrador($usuario);if($_SERVER['REQUEST_METHOD']!=='POST'||!isset($_SESSION['csrf_admin'])||!hash_equals($_SESSION['csrf_admin'],(string)($_POST['csrf_token']??''))){http_response_code(403);exit('Acao invalida.');}$tipo=(string)($_POST['tipo']??'');$acao=(string)($_POST['acao']??'');$id=filter_input(INPUT_POST,'id',FILTER_VALIDATE_INT);if(!$id){header('Location: admin.php');exit;}
+if($tipo==='usuario'&&(int)$id!==(int)$usuario['id']&&in_array($acao,['bloquear','ativar'],true)){$pdo->prepare('UPDATE usuarios SET status_conta=:status WHERE id=:id')->execute([':status'=>$acao==='bloquear'?'bloqueado':'ativo',':id'=>$id]);}
+elseif($tipo==='servico'&&in_array($acao,['pausar','ativar','excluir'],true)){$status=['pausar'=>'pausado','ativar'=>'ativo','excluir'=>'excluido'][$acao];$pdo->prepare('UPDATE servicos SET status=:status WHERE id=:id')->execute([':status'=>$status,':id'=>$id]);}
+elseif($tipo==='denuncia'&&in_array($acao,['resolver','arquivar'],true)){$status=$acao==='resolver'?'resolvida':'arquivada';$pdo->prepare('UPDATE denuncias SET status=:status,resolvida_em=NOW() WHERE id=:id')->execute([':status'=>$status,':id'=>$id]);}
+header('Location: admin.php');
